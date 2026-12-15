@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="desktop">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="云海邮差">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="game.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="theme-color" content="#126bc2">
+<meta name="description" content="一只小猫，三封家书，飞越云海的纸飞机。按住上升，松开滑翔。">
+<title>云海邮差 · Sky Post 电脑版</title>
+<link rel="icon" type="image/webp" href="art/cat.webp">
+<link rel="preload" href="art/sky.webp" as="image">
+<link rel="preload" href="art/whale.webp" as="image">
+<link rel="preload" href="art/cat.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="云海邮差">
+  <canvas id="sky" aria-label="按住屏幕或空格上升，松开滑翔。穿过金色风圈，避开雷云，送信到灯塔。"></canvas>
+  <div id="home" class="layer">
+    <h1><img id="logo" alt="云海邮差 · Sky Post" src="art/logo.svg"></h1>
+    <div class="home-actions">
+      <button id="play" class="btn hot" data-do="start"><i data-icon="plane"></i><span id="playtxt">开始投递</span></button>
+      <button id="book" class="btn paper" data-do="book"><i data-icon="book"></i><span>集邮册</span></button>
+    </div>
+  </div>
+  <div id="hud" class="layer" hidden>
+    <div id="status">
+      <div id="life"></div>
+      <div class="points"><i data-icon="star"></i><span id="score">0</span></div>
+      <div id="marks"></div>
+    </div>
+    <div id="journey"><span id="where"></span><div class="rail"><div id="progress"><i data-icon="plane"></i></div><i data-icon="tower"></i></div></div>
+    <div id="combo" hidden></div>
+  </div>
+  <div id="tools">
+    <button id="handoff" class="round" aria-label="手机扫码玩" data-do="phone" hidden><i data-icon="phone"></i><span>手机玩</span></button>
+    <button id="sound" class="round" aria-label="关闭声音" data-do="sound"><i data-icon="volume"></i></button>
+    <button id="guide" class="round" aria-label="飞行指南" data-do="guide"><i data-icon="question"></i></button>
+    <button id="full" class="round" aria-label="全屏" data-do="full"><i data-icon="expand"></i></button>
+    <button id="pause" class="round" aria-label="暂停" data-do="pause" hidden><i data-icon="pause"></i></button>
+  </div>
+  <div id="cue" hidden aria-live="polite"></div>
+  <div id="request" hidden></div>
+  <div id="lesson" hidden></div>
+  <div id="shade" hidden><section id="card" role="dialog" aria-modal="true" aria-labelledby="modal-title"></section></div>
+  <div id="touchpad" aria-hidden="true" hidden>
+    <div class="touch-label"><i data-icon="lift"></i><span id="touchword">按住上升</span></div>
+  </div>
+  <div id="insets" aria-hidden="true"></div>
+  <div id="fade"></div>
+</main>
+<script src="core.js"></script>
+<script src="course.js"></script>
+<script src="paint.js"></script>
+<script src="music.js"></script>
+<script src="paper.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>
